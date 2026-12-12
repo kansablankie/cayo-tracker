@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cayo's Urine Tracker</title>
+<style>
+:root{--navy:#173149;--teal:#006d70;--light:#f4f8fa;--line:#d8e2e8;--muted:#587085;--red:#a32636;--focus:#007f82}
+*{box-sizing:border-box}body{margin:0;background:var(--light);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--navy);line-height:1.4}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #6bbec0;outline-offset:2px}
+main{max-width:850px;margin:0 auto;padding:18px 14px 80px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px}h1{font-size:1.65rem;margin:0}h2{font-size:1.14rem;margin:0 0 12px}p{margin:6px 0 10px}.sub,.hint{color:var(--muted);font-size:.9rem}.tag{font-size:.72rem;border:1px solid #a8c9ce;color:#286069;border-radius:10px;padding:5px 8px;white-space:nowrap;background:#e8f5f5}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:0 2px 9px #11243507}.section-label{display:block;font-size:.87rem;font-weight:750;margin:17px 0 9px}.section-label:first-of-type{margin-top:0}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tile{min-height:60px;background:#f8fbfc;border:1.5px solid #c9d9e2;border-radius:11px;font-weight:700;color:var(--navy);padding:9px 4px;text-align:center}.tile small{font-size:.7rem;display:block;font-weight:500;color:var(--muted)}.tile[aria-pressed="true"]{background:#dff3f2;color:#064f54;border-color:#007578;box-shadow:inset 0 0 0 1px #007578}.row{display:flex;gap:9px;flex-wrap:wrap}.row .tile{flex:1;min-width:95px}.input{width:100%;min-height:43px;border:1px solid #b6cbd4;border-radius:9px;padding:10px;background:white;color:var(--navy)}.input.short{max-width:240px}textarea.input{resize:vertical;min-height:75px}.btn{border:0;border-radius:10px;padding:12px 15px;background:#e8eff2;color:var(--navy);font-weight:700;min-height:43px}.btn.primary{background:var(--teal);color:#fff}.btn.dark{background:var(--navy);color:#fff}.btn.outline{border:1px solid #aac7d2;background:white}.btn.danger{background:#fff0f1;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.big{width:100%;min-height:55px;font-size:1.1rem;margin-top:12px}.secondary-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}label.inline{display:flex;gap:7px;align-items:center;font-size:.92rem}.manual{display:none;padding:10px;background:#f6fafb;border-radius:10px;margin-top:10px;gap:10px;flex-wrap:wrap}.manual.visible{display:flex}.field{flex:1;min-width:160px}.field label{display:block;font-size:.8rem;margin-bottom:4px;font-weight:650}.feedback{padding:8px 10px;border-radius:9px;color:#12515b;background:#e6f6f3;margin-top:10px;font-size:.91rem;display:none}.feedback.visible{display:block}.micline{display:flex;flex-wrap:wrap;gap:9px}.micline button{min-width:140px}.micline textarea{flex:1;min-width:240px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f2f7f9;border-radius:10px;padding:11px;text-align:center}.stat b{display:block;font-size:1.55rem}.stat span{font-size:.77rem;color:var(--muted)}.daybar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.daybar input{min-height:41px;border-radius:8px;border:1px solid #b6cbd4;padding:6px}.entries{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}.entry{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 11px;border-radius:10px;background:#f7fafc;border:1px solid #e1e9ee}.entrymain{flex:1;min-width:0}.entrymain strong{display:block;font-size:.95rem}.entrymain .meta{color:var(--muted);font-size:.81rem;margin-top:3px;overflow-wrap:anywhere}.entrycontrols{display:flex;gap:4px}.smallbtn{font-size:.75rem;min-width:47px;padding:7px;background:white;border:1px solid #c9d8df;border-radius:7px;color:var(--navy)}.empty{color:var(--muted);font-size:.92rem;padding:17px 4px}.notice{border-left:3px solid #c88427;background:#fff9e9;border-radius:7px;padding:11px 13px;font-size:.88rem;margin-top:15px}.footer{font-size:.8rem;color:var(--muted)}.hidden{display:none!important}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#183c42;color:#fff;border-radius:10px;padding:12px 19px;z-index:10;max-width:90%;box-shadow:0 5px 19px #0003;display:none}.toast.on{display:block}@media(max-width:440px){main{padding:12px 10px 70px}.tiles{gap:6px}.tile{font-size:.88rem}.panel{padding:14px}.entrycontrols{flex-direction:column}.statgrid{gap:5px}.stat{padding:9px 4px}.stat b{font-size:1.35rem}}@media print{body{background:white}header,.no-print,.entrycontrols,.notice,.footer{display:none!important}.panel{border:0;padding:0;box-shadow:none}.entries{gap:2px}.entry{padding:5px;background:white;border-radius:0}.stat{border:1px solid #bbb}.pagebreak{page-break-before:always}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>🐾 Cayo's Urine Tracker</h1><p class="sub">Quick entries for the vet · Times shown in Toronto / Montréal time</p></div><span class="tag">Private on this device</span></header>
+<section class="panel no-print" aria-label="Quick urine log"><div style="background:#e1f4ec;border:1px solid #73b99e;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:700">Your private log stays in this browser across site updates. To add your existing entries once, use Import below.</div><p class="hint">On iPhone, quick logging works with the Record pee button. For voice entries, use the microphone on the iPhone keyboard below; the page cannot launch Apple Dictation directly.</p>
+<h2>Quick log</h2>
+<p class="hint">Your observations are stored privately in this browser, not in GitHub. Use backup regularly. New entries appear in the daily log.</p><p class="hint">Choose an amount, where it happened, and whether he strained. Then tap <strong>Record pee</strong>. The time is added automatically.</p>
+<span class="section-label">Amount of urine</span>
+<div class="tiles" id="sizes" role="group" aria-label="Amount"></div>
+<div class="secondary-line" style="margin-top:12px;align-items:flex-end">
+<div class="field" style="flex:1;min-width:170px"><label for="newAmount" style="font-size:.88rem;font-weight:700">New amount (optional)</label><input id="newAmount" class="input" type="text" maxlength="75" placeholder="e.g. 7 cm wide puddle"></div>
+<button class="btn outline" id="addAmount" type="button">+ Add amount option</button>
+</div><p class="hint">New amounts from dictated entries are automatically saved here as selectable buttons for next time.</p>
+<span class="section-label">Where?</span>
+<div class="row" id="locations" role="group" aria-label="Location"></div>
+<span class="section-label">Straining?</span>
+<div class="row" id="strains" role="group" aria-label="Straining"></div>
+<div style="margin-top:13px"><label for="notes" class="section-label">Optional note</label><input id="notes" class="input" type="text" placeholder="e.g. tail raised; urine stream; seemed uncomfortable"></div>
+<div class="secondary-line"><label class="inline"><input type="checkbox" id="earlier"> Record an earlier time</label></div>
+<div class="manual" id="manual"><div class="field"><label for="manualDate">Date</label><input class="input" type="date" id="manualDate"></div><div class="field"><label for="manualTime">Time</label><input class="input" type="time" id="manualTime"></div></div>
+<button class="btn primary big" id="log">+ Record pee now</button>
+<div id="logMsg" class="feedback" role="status"></div>
+</section>
+<section class="panel no-print" aria-label="Voice dictation">
+<h2>🎙 Dictate a urine entry</h2>
+<p class="hint">On iPhone: <strong>1.</strong> Tap the text box (or Show keyboard). <strong>2.</strong> Tap the microphone on your iPhone keyboard and speak. <strong>3.</strong> Tap <em>Save dictated entry</em> when the words appear. For example: “10:14 AM, 7 cm wide puddle, sprayed on cupboard, no straining.” New amounts are added automatically to your amount buttons.</p>
+<div class="micline"><textarea class="input" id="spoken" aria-label="Spoken entry text" placeholder="Tap here, then tap the 🎙 microphone on your iPhone keyboard"></textarea><button class="btn dark" id="mic">🎙 Speak</button></div>
+<p class="hint" id="speechHelp">The iPhone keyboard microphone is more reliable than browser speech recognition. You can always type an entry here if the microphone is unavailable.</p>
+<button class="btn primary" id="saveSpoken" type="button">Save dictated entry</button><p class="hint" style="margin-top:10px"><strong>Switching from an earlier tracker?</strong> Your phone may store entries separately for different tracker webpages. Before switching, use <em>Backup all entries</em> in your old tracker, then <em>Restore backup</em> in this version. Bring your prior observations using the import section below. This is needed once when moving from ChatGPT to GitHub Pages.</p><div class="feedback" id="speechMsg" role="status"></div>
+</section>
+<noscript><p class="notice">Your phone is showing a non-interactive preview. Open the published website in Chrome or Safari to record entries.</p></noscript><section class="panel" id="daily-log" aria-label="Daily urine summary"><div class="daybar no-print"><label for="viewDay"><strong>Day to review:</strong></label><input type="date" id="viewDay" value=""><button class="btn outline" id="todayBtn">Today</button></div><h2 id="dayTitle">Daily log</h2>
+<div class="statgrid"><div class="stat"><b id="totalCount">0</b><span>Total pees</span></div><div class="stat"><b id="boxCount">0</b><span>Litter box</span></div><div class="stat"><b id="sprayCount">0</b><span>Spraying</span></div></div>
+<p class="hint" id="extraStats" style="margin-top:10px"></p>
+<h2 style="margin-top:20px">Chronological entries</h2><ul class="entries" id="entries"><li class="empty">No observations yet. Import your existing log below.</li></ul>
+</section>
+<section class="panel no-print"><h2>Share with the veterinarian</h2><div class="row" style="margin-bottom:10px"><button class="btn primary" id="repairOriginal">Go to import / restore</button></div><p id="storageStatus" class="hint">Entries in this browser are private to this website and device. They persist when the code is updated, unless website storage is cleared.</p><p class="hint">Export today's selected day, copy the full log as text, or back up all days. No account is required.</p><div class="row"><button class="btn primary" id="copy">Copy daily summary</button><button class="btn outline" id="csv">Download CSV</button><button class="btn outline" id="txt">Download text</button><button class="btn outline" onclick="window.print()">Print</button></div>
+<div class="secondary-line"><button class="btn primary" id="backup" type="button">Show backup text (reliable on iPhone)</button><button class="btn outline" id="restore" type="button">Restore downloaded JSON file</button><input type="file" id="restoreInput" accept="application/json,.json" class="hidden"><button class="btn danger" id="deleteAll" type="button">Delete all data</button></div>
+<div id="backupPanel" class="hidden" style="margin-top:14px;padding:12px;background:#f1f8f7;border:1px solid #c5dfdb;border-radius:12px">
+<strong>Backup you can see and copy</strong><p class="hint">This is your complete log, including any custom amounts. Copy it into Apple Notes or an email draft. Do not rely on an iPhone download confirmation.</p>
+<textarea class="input" id="backupText" readonly rows="6" aria-label="Full copyable backup"></textarea>
+<div class="secondary-line"><button class="btn dark" id="copyBackup" type="button">Copy all backup text</button><button class="btn outline" id="selectBackup" type="button">Select backup text manually</button></div>
+<div id="backupMsg" class="feedback visible" role="status">Keep this text somewhere safe before switching trackers.</div></div>
+<div style="margin-top:16px;padding:13px;background:#f9fbfc;border:1px solid #d8e2e8;border-radius:12px">
+<strong>Bring records from your previous tracker</strong><p class="hint">In your OLD tracker tap <b>Copy daily summary</b>. Come back here, paste the copied text below and tap <b>Import pasted log</b>. You can also paste the backup text from above. This does not require a downloaded file.</p>
+<textarea class="input" id="importText" rows="5" placeholder="Paste a copied daily summary or full JSON backup here" aria-label="Paste previous tracker records"></textarea>
+<div class="secondary-line"><button class="btn primary" id="importPasted" type="button">Import pasted log</button></div>
+<div id="importMsg" class="feedback" role="status"></div></div>
+<div class="notice"><strong>Important:</strong> The number or size of puddles cannot establish whether Cayo is emptying his bladder. With his ongoing straining and frequent small urinations, he needs prompt veterinary assessment. If he produces only drops or no urine, appears increasingly distressed, collapses or vomits, seek emergency care immediately.</div>
+</section><p class="footer">Entries are saved in this browser on this device and website origin only. The records may NOT carry over to a differently hosted copy, even on the same phone. Use “Show backup text” and copy the text into Notes regularly; file downloads in iPhone previews are not guaranteed. Do not use private/incognito browsing if you want entries to persist. On some iPhone file previews, interactive controls and automatic saving may be unavailable. If so, use an in-browser version or export your log to keep a copy.</p>
+</main><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{'use strict';
+const KEY='cayo_urine_tracker_2026_v1';
+const SIZE=[['drops','Drops','2–3 drops'],['25c','25¢','small puddle'],['50c','50¢','shallow puddle'],['large','Larger','puddle'],['10cm','10 cm','long'],['15cm','15 cm','long'],['small','Small','puddle'],['smaller','Smaller','puddle'],['stream','Stream','15 cm'],['other','Other','amount']];
+const CUSTOM_KEY='cayo_urine_tracker_custom_amounts_v1';
+const LOCATION=[['box','Litter box'],['spray','Sprayed on wall/door'],['other','Other']];
+const STRAIN=[['yes','Yes'],['no','No'],['unsure','Unsure']];
+const names={size:Object.fromEntries(SIZE.map(x=>[x[0],x[0]==='stream'?'15 cm stream':x[0]==='10cm'?'10 cm long':x[0]==='15cm'?'15 cm long':x[0]==='small'?'Small puddle':x[0]==='smaller'?'Smaller puddle':x[0]==='25c'?'25¢ puddle':x[0]==='50c'?'50¢ puddle':x[0]==='large'?'Larger puddle':x[0]==='drops'?'Drops':'Other amount'])),location:{box:'Litter box',spray:'Spray (wall/door)',other:'Other'},strain:{yes:'Yes',no:'No',unsure:'Unsure'}};
+// Each new dictated or typed amount is saved as its own selectable amount.
+const customAmounts=[];
+function standardAmount(label){
+ const t=String(label).toLowerCase().replace(/\s+/g,' ').trim();
+ if (/^(?:drops?|drips?|a few drops?|few drops?|dribbles?)$/.test(t))return 'drops';
+ if (/^(?:25\s*(?:¢|c|cent|cents)?(?:\s*(?:sized?|size))?(?:\s+puddle)?|quarter(?:\s*(?:sized?|size))?(?:\s+puddle)?)$/.test(t))return '25c';
+ if (/^(?:50\s*(?:¢|c|cent|cents)?(?:\s*(?:sized?|size))?(?:\s+puddle)?|half.?dollar(?:\s*(?:sized?|size))?(?:\s+puddle)?)$/.test(t))return '50c';
+ if (/^(?:10\s*(?:cm|centimetres?|centimeters?)\s*(?:long)?|ten\s*(?:cm|centimetres?|centimeters?)\s*(?:long)?)$/.test(t))return '10cm';
+ if (/^(?:15\s*(?:cm|centimetres?|centimeters?)\s*(?:long)?|fifteen\s*(?:cm|centimetres?|centimeters?)\s*(?:long)?)$/.test(t))return '15cm';
+ if (t==='small puddle')return 'small';
+ if (t==='smaller puddle')return 'smaller';
+ if (/^(?:large|larger|big) puddle$/.test(t))return 'large';
+ if (t==='stream')return 'stream';
+ return null;
+}
+function cleanSizeLabel(label){
+ return String(label||'').replace(/[\u0000-\u001f]/g,' ').replace(/\s+/g,' ').replace(/^\s*[.,;:]+|[.,;:]+\s*$/g,'').trim().slice(0,75);
+}
+function registerSize(label){
+ const text=cleanSizeLabel(label);
+ if(!text)return 'other';
+ const standard=standardAmount(text);
+ if(standard)return standard;
+ const key='custom:'+text.toLocaleLowerCase('en-CA');
+ if(!names.size[key]){
+   names.size[key]=text;
+   customAmounts.push(text);
+   // Put custom options before the fallback 'Other' tile.
+   SIZE.splice(Math.max(0,SIZE.length-1),0,[key,text,'Your amount']);
+ }
+ return key;
+}
+try{
+ const savedCustom=JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]');
+ if(Array.isArray(savedCustom))savedCustom.filter(x=>typeof x==='string').slice(0,250).forEach(x=>registerSize(x));
+}catch(e){console.warn('Custom amount storage unavailable',e)}
+registerSize('2 × 50¢ puddle');
+registerSize('12 cm long');
+let entries=[];let selected={size:'50c',location:'box',strain:'no'};let editing=null;let recognition=null;let speaking=false;
+const $=id=>document.getElementById(id);
+function torontoNow(){const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));return{date:`${parts.year}-${parts.month}-${parts.day}`,time:`${parts.hour}:${parts.minute}`}}
+function valid(x){if(x&&typeof x.size==='string'&&x.size.startsWith('custom:')&&!names.size[x.size])registerSize(x.size.slice(7));return x&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&/^\d\d:\d\d$/.test(x.time)&&names.size[x.size]&&names.location[x.location]&&names.strain[x.strain]&&typeof x.notes==='string'}
+try{let saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))entries=saved.filter(valid).slice(0,20000);for(const e of entries){if(e.date==='2026-12-12'&&e.time==='06:50'&&(e.notes.includes('Original')||e.notes.includes('First time entered')))e.notes=''}}catch(e){console.warn('Could not load tracker data',e)}
+
+// Correct the two observations previously stored as 'Other amount' without creating duplicates.
+for(const item of entries){
+ if(item.date!=='2026-12-12'||item.location!=='box'||item.size!=='other')continue;
+ if(item.time==='11:10' && /2\s*[x×]\s*50\s*c/i.test(item.notes)){item.size=registerSize('2 × 50¢ puddle');item.strain='yes';item.notes='';}
+ if(item.time==='11:19' && /12\s*cm\s*long/i.test(item.notes)){item.size=registerSize('12 cm long');item.strain='no';item.notes='';}
+}
+
+// Records intentionally stay out of the published source code.
+// Changing the website code does not alter the local storage key or saved records.
+let initialAdded=0;
+const now=torontoNow();$('manualDate').value=now.date;$('manualTime').value=now.time;$('viewDay').value=initialAdded?SEED_DAY:now.date;
+function paintButtons(container,choices,key){container.innerHTML='';choices.forEach(item=>{let b=document.createElement('button');b.type='button';b.className='tile';b.dataset.value=item[0];b.setAttribute('aria-pressed',String(selected[key]===item[0]));b.appendChild(document.createTextNode(item[1]));if(item[2]){const sm=document.createElement('small');sm.textContent=item[2];b.appendChild(sm)};b.addEventListener('click',()=>{selected[key]=item[0];paintButtons(container,choices,key)});container.appendChild(b)})}
+function paintChoices(){paintButtons($('sizes'),SIZE,'size');paintButtons($('locations'),LOCATION,'location');paintButtons($('strains'),STRAIN,'strain')};paintChoices();
+function escape(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(entries));localStorage.setItem(CUSTOM_KEY,JSON.stringify(customAmounts));return true}catch(e){toast('Storage unavailable. Export your data now.');return false}}
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('on'),3500)}
+function feedback(el,msg){el.textContent=msg;el.classList.add('visible');setTimeout(()=>el.classList.remove('visible'),6500)}
+function storageWorks(){try{const key='cayo-storage-test';localStorage.setItem(key,'ok');const works=localStorage.getItem(key)==='ok';localStorage.removeItem(key);return works}catch(e){return false}}
+$('storageStatus').textContent=storageWorks()?'✓ Local saving is available in this browser. Use Backup regularly; data is not shared between devices.':'⚠ This preview/browser may not retain changes after closing. Export a backup after adding entries, or use a browser that supports local storage.';
+$('repairOriginal').addEventListener('click',()=>{$('importText').scrollIntoView({behavior:'smooth',block:'center'});$('importText').focus();});
+$('addAmount').addEventListener('click',()=>{
+ const label=$('newAmount').value;
+ if(!cleanSizeLabel(label))return feedback($('logMsg'),'Enter an amount to add, such as “7 cm wide puddle”.');
+ const key=registerSize(label);selected.size=key;paintChoices();save();$('newAmount').value='';toast(`Saved new amount option: ${names.size[key]}`);
+});
+function add(entry){if(entry.size==='other')entry.size=registerSize('Amount not specified');entry.id=(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);entries.push(entry);const persisted=save();$('viewDay').value=entry.date;paintChoices();render();toast(persisted?`Recorded ${names.size[entry.size]} at ${prettyTime(entry.time)}`:'Recorded only for this session — COPY A BACKUP NOW; browser storage is blocked!')}
+function prettyTime(t){const [h,m]=t.split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`}
+function prettyDate(d){return new Date(`${d}T12:00:00`).toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+function sortedDay(){return entries.filter(x=>x.date===$('viewDay').value).slice().sort((a,b)=>a.time.localeCompare(b.time)||String(a.id).localeCompare(String(b.id)))}
+function render(){let day=$('viewDay').value;let items=sortedDay();$('dayTitle').textContent=prettyDate(day);$('totalCount').textContent=items.length;$('boxCount').textContent=items.filter(x=>x.location==='box').length;$('sprayCount').textContent=items.filter(x=>x.location==='spray').length;const strained=items.filter(x=>x.strain==='yes').length;const sizes=SIZE.map(x=>`${x[1]}: ${items.filter(y=>y.size===x[0]).length}`).filter(x=>!x.endsWith(': 0'));$('extraStats').textContent=`Straining reported: ${strained} · Amounts: ${sizes.join(' · ')||'None recorded'}`;let ul=$('entries');ul.innerHTML='';if(!items.length){ul.innerHTML='<li class="empty">No entries for this day yet. Use the quick log above.</li>';return}items.forEach(item=>{const li=document.createElement('li');li.className='entry';li.innerHTML=`<div class="entrymain"><strong>${prettyTime(item.time)} · ${escape(names.size[item.size])}</strong><div class="meta">${escape(names.location[item.location])} · Straining: ${escape(names.strain[item.strain])}${item.notes?' · '+escape(item.notes):''}</div></div><div class="entrycontrols no-print"><button type="button" class="smallbtn" aria-label="Edit entry ${prettyTime(item.time)}">Edit</button><button type="button" class="smallbtn" aria-label="Delete entry ${prettyTime(item.time)}">Delete</button></div>`;const btns=li.querySelectorAll('button');btns[0].addEventListener('click',()=>editEntry(item.id));btns[1].addEventListener('click',()=>{if(confirm(`Delete the ${prettyTime(item.time)} entry?`)){entries=entries.filter(e=>e.id!==item.id);save();render();toast('Entry deleted')}});ul.appendChild(li)})}
+function editEntry(id){let item=entries.find(x=>x.id===id);if(!item)return;editing=id;selected={size:item.size,location:item.location,strain:item.strain};paintChoices();$('notes').value=item.notes;$('earlier').checked=true;$('manual').classList.add('visible');$('manualDate').value=item.date;$('manualTime').value=item.time;$('log').textContent='Save edited entry';window.scrollTo({top:0,behavior:'smooth'});$('notes').focus()}
+$('earlier').addEventListener('change',e=>{$('manual').classList.toggle('visible',e.target.checked);if(e.target.checked&&!editing){const n=torontoNow();$('manualDate').value=n.date;$('manualTime').value=n.time}});
+$('log').addEventListener('click',()=>{let dt=$('earlier').checked?{date:$('manualDate').value,time:$('manualTime').value}:torontoNow();if(!dt.date||!dt.time)return feedback($('logMsg'),'Please enter a date and time.');const item={...dt,size:selected.size,location:selected.location,strain:selected.strain,notes:$('notes').value.trim().slice(0,500)};if(editing){let old=entries.find(x=>x.id===editing);if(old){Object.assign(old,item);save();$('viewDay').value=old.date;render();toast('Entry updated')}editing=null;$('log').textContent='+ Record pee now'}else add(item);$('notes').value='';$('earlier').checked=false;$('manual').classList.remove('visible')});
+function inferSizeFromSpeech(raw){
+ // First isolate the amount description; do not mistake a timestamp, location,
+ // or "no straining" for the amount. Unfamiliar descriptions are never rejected.
+ const timeRx=/\b(?:at\s+)?(?:[01]?\d|2[0-3])[:.](?:[0-5]\d)\s*(?:a\.?m\.?|p\.?m\.?)?\b/gi;
+ let cleaned=raw.replace(timeRx,' ')
+  .replace(/\b(?:without|no|not|yes|with|some|a bit of)\s+straining\b/gi,' ')
+  .replace(/\b(?:did not|didn't)\s+strain\b/gi,' ')
+  .replace(/\b(?:straining|strained|strain|struggled|struggling|pushing|easily)\b/gi,' ')
+  .replace(/\b(?:sprayed|spraying|spray)\s+(?:on|against|at|in)?\s*(?:the\s+)?(?:wall|cupboard|cabinet|door|window)\b/gi,' ')
+  .replace(/\b(?:in|inside|at|on|against)\s+(?:the\s+)?(?:litter\s+box|litterbox|box|tray|wall|cupboard|cabinet|door|window)\b/gi,' ')
+  .replace(/\b(?:litter\s*box|litterbox|cupboard|cabinet|wall|window|door|spray|sprayed)\b/gi,' ')
+  .replace(/\b(?:cayo|he|his|peed|pee|urinated|urine|produced|made|passed|there was|it was)\b/gi,' ')
+  .replace(/\b(?:just|about|approximately|roughly|around|of|the|a|an)\b/gi,' ')
+  .replace(/\s+/g,' ').trim();
+ // Remove empty comma clauses while preserving a useful nonstandard phrase.
+ const segments=cleaned.split(/[,;!]+|\.(?!\d)/g).map(x=>cleanSizeLabel(x)).filter(Boolean);
+ let amount=segments.find(x=>/(?:\d|\b(?:drops?|drips?|dribbles?|puddles?|patch|spots?|stream|trickle|coin|dime|quarter|cent|cents|size|teaspoon|tiny|small|large|larger|smaller|wet|pool|line|inch|centimet|cm|mm)\b)/i.test(x))||segments[0]||'';
+ amount=amount.replace(/\s*(?:\b(?:then|and)\b)\s*$/i,'').trim();
+ if(!amount)return 'Amount not specified';
+ // Normalize amounts so variants of the same description don't proliferate.
+ amount=amount.replace(/\bcentimeters?\b|\bcentimetres?\b/gi,'cm')
+  .replace(/(\d)\s*cm\b/gi,'$1 cm')
+  .replace(/(\d)\s*cents?\b/gi,'$1 cents')
+  .replace(/\bhalf\s+dollar\b/gi,'50 cents')
+  .replace(/\s+/g,' ').trim();
+ return amount;
+}
+function parseVoice(s){
+ const t=s.toLowerCase().replace(/\s+/g,' ').trim();if(!t)return null;
+ let time=torontoNow().time;let d=torontoNow().date;
+ const match=t.match(/\b(?:at\s*)?([01]?\d|2[0-3])[:.](\d\d)\s*(a\.?m\.?|p\.?m\.?)?\b/i);
+ if(match){let h=+match[1],m=+match[2],ap=(match[3]||'').toLowerCase().replace(/\./g,'');if(m<60){if(ap){if(h>12)return {error:'Invalid time. Please check AM/PM.'};if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0}time=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}}
+ let label=inferSizeFromSpeech(s);
+ // Match known amounts only if the description is the same; otherwise add it.
+ let size=standardAmount(label)||registerSize(label);
+ let location=/\b(spray|sprayed|spraying|wall|door|cupboard|cabinet|window|vertical)\b/.test(t)?'spray':/\b(box|litter|tray)\b/.test(t)?'box':'other';
+ let strain=/\b(no straining|not straining|without straining|no strain|didn't strain|did not strain|easy|easily)\b/.test(t)?'no':/\b(strain|straining|struggled|struggling|pushing|pushes|hard to pee)\b/.test(t)?'yes':'unsure';
+ return{date:d,time,size,location,strain,notes:s.trim().slice(0,500)};
+}
+$('saveSpoken').addEventListener('click',()=>{
+ const result=parseVoice($('spoken').value);
+ if(!result)return feedback($('speechMsg'),'Please dictate or type an entry first.');
+ if(result.error)return feedback($('speechMsg'),result.error);
+ add(result);$('spoken').value='';
+ feedback($('speechMsg'),`Saved: ${prettyTime(result.time)} · ${names.size[result.size]} · ${names.location[result.location]} · Straining: ${names.strain[result.strain]}. The amount is available above as a button.`);
+});
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||
+ (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let speechTimer=null;
+function resetMic(){
+  if(speechTimer!==null){clearTimeout(speechTimer);speechTimer=null;}
+  speaking=false;
+  $('mic').disabled=false;
+  $('mic').textContent='🎙 Speak';
+}
+function useKeyboard(){
+  resetMic();
+  $('mic').textContent='Show keyboard';
+  $('spoken').focus();
+  feedback($('speechMsg'),'Tap the microphone on your iPhone keyboard, speak your entry, then tap “Save dictated entry”.');
+}
+if(isIOS||!SpeechRecognition){
+ $('mic').textContent='Show keyboard';
+ $('mic').addEventListener('click',useKeyboard);
+ if(isIOS){
+  $('speechHelp').textContent='On iPhone, the website cannot start Apple Dictation for you. Tap the box, use the 🎙 on the keyboard, then Save dictated entry. This avoids the frozen Stop dictation button.';
+ }
+}else{
+ $('mic').addEventListener('click',()=>{
+  if(speaking){
+   try{recognition?.abort();}catch(e){}
+   resetMic();
+   feedback($('speechMsg'),'Stopped listening. To dictate with your keyboard, tap the text box.');
+   return;
+  }
+  try{
+   recognition=new SpeechRecognition();
+   recognition.lang='en-CA';
+   recognition.interimResults=false;
+   recognition.maxAlternatives=1;
+   recognition.onresult=e=>{
+     let transcript=e.results?.[0]?.[0]?.transcript||'';
+     if(transcript){$('spoken').value=transcript;feedback($('speechMsg'),'Words captured. Review them and tap Save dictated entry.');}
+   };
+   recognition.onerror=e=>{resetMic();feedback($('speechMsg'),`Speech recognition failed (${e.error||'unknown'}). Tap the text box and use keyboard dictation instead.`);};
+   recognition.onend=()=>resetMic();
+   recognition.start();
+   speaking=true;
+   $('mic').textContent='■ Cancel listening';
+   // Some browsers never report an end/error; always recover the control.
+   speechTimer=setTimeout(()=>{
+     if(!speaking)return;
+     try{recognition?.abort();}catch(e){}
+     resetMic();
+     feedback($('speechMsg'),'No speech was captured. Tap the text box and use your keyboard microphone instead.');
+   },15000);
+  }catch(e){
+    resetMic();
+    feedback($('speechMsg'),'Browser speech recognition is unavailable. Tap the text box and use your keyboard microphone instead.');
+  }
+ });
+}
+
+function summary(){const day=$('viewDay').value,items=sortedDay();const amounts=SIZE.map(x=>`${names.size[x[0]]}: ${items.filter(y=>y.size===x[0]).length}`);return[`CAYO — URINATION LOG`,prettyDate(day),`Total urinations: ${items.length}`,`Litter box: ${items.filter(x=>x.location==='box').length}`,`Spraying on vertical surfaces: ${items.filter(x=>x.location==='spray').length}`,`Other locations: ${items.filter(x=>x.location==='other').length}`,`Straining observed: ${items.filter(x=>x.strain==='yes').length}`,`Amounts: ${amounts.join('; ')}`,'','Time | Amount | Location | Straining | Notes',...items.map(x=>`${prettyTime(x.time)} | ${names.size[x.size]} | ${names.location[x.location]} | ${names.strain[x.strain]} | ${x.notes}`)].join('\n')}
+function download(name,blob,mime){const url=URL.createObjectURL(new Blob([blob],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+$('copy').addEventListener('click',async()=>{let text=summary();try{await navigator.clipboard.writeText(text);toast('Daily summary copied')}catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Daily summary copied')}catch(err){download(`Cayo-${$('viewDay').value}.txt`,text,'text/plain');toast('Downloaded text summary instead')}ta.remove()}});
+$('txt').addEventListener('click',()=>download(`Cayo-${$('viewDay').value}.txt`,summary(),'text/plain;charset=utf-8'));
+function csvCell(s){return '"'+String(s??'').replace(/"/g,'""')+'"'}
+$('csv').addEventListener('click',()=>{const items=sortedDay();const data=[['Date','Time (Toronto)','Urine amount','Location','Straining','Notes'],...items.map(x=>[x.date,x.time,names.size[x.size],names.location[x.location],names.strain[x.strain],x.notes])];download(`Cayo-${$('viewDay').value}.csv`,'\ufeff'+data.map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')});
+function makeBackup(){return JSON.stringify({app:'Cayo urine tracker',version:2,exportedAt:new Date().toISOString(),customAmounts,entries},null,2)}
+function showBackup(){
+ $('backupPanel').classList.remove('hidden');$('backupText').value=makeBackup();
+ feedback($('backupMsg'),'The complete backup is shown below. Copy it to Notes or an email draft; it is not automatically saved to Downloads.');
+ $('backupPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('backup').addEventListener('click',showBackup);
+$('selectBackup').addEventListener('click',()=>{$('backupText').focus();$('backupText').select();$('backupText').setSelectionRange(0,$('backupText').value.length);feedback($('backupMsg'),'Text selected. Tap Copy in the iPhone selection menu, then paste it into Notes.');});
+$('copyBackup').addEventListener('click',async()=>{
+ $('backupText').value=makeBackup();
+ try{await navigator.clipboard.writeText($('backupText').value);feedback($('backupMsg'),'Copied. Paste it into Apple Notes now to verify.');}
+ catch(err){$('backupText').focus();$('backupText').select();$('backupText').setSelectionRange(0,$('backupText').value.length);feedback($('backupMsg'),'Automatic copying was blocked. The complete text is selected; use the iPhone Copy command, then paste into Notes.');}
+});
+function parseCopiedSummary(raw){
+ const lines=raw.split(/\r?\n/);const dline=lines.find(x=>/\b\w+\s+\d{1,2},?\s+20\d\d/.test(x));
+ const months={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12};
+ let date=$('viewDay').value;
+ if(dline){const m=dline.match(/(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(20\d\d)/i);if(m)date=m[3]+'-'+String(months[m[1].toLowerCase()]).padStart(2,'0')+'-'+m[2].padStart(2,'0')}
+ const incoming=[];
+ for(const line of lines){
+  if(!line.includes('|'))continue;const pieces=line.split('|').map(x=>x.trim());if(pieces.length<4)continue;
+  const mt=pieces[0].match(/^(1[0-2]|0?[1-9]):([0-5]\d)\s*(AM|PM)$/i);if(!mt)continue;
+  let hour=Number(mt[1])%12;if(mt[3].toUpperCase()==='PM')hour+=12;const time=String(hour).padStart(2,'0')+':'+mt[2];
+  let amt=pieces[1],loc=pieces[2],str=pieces[3],notes=pieces.slice(4).join(' | ');
+  if(/^other amount$/i.test(amt)&&notes) {amt=notes;notes='';}
+  const size=standardAmount(amt)||registerSize(amt);
+  const location=/spray|wall|door|cupboard/i.test(loc)?'spray':/box|litter/i.test(loc)?'box':'other';
+  const strain=/^yes$/i.test(str)?'yes':/^no$/i.test(str)?'no':'unsure';
+  incoming.push({date,time,size,location,strain,notes,id:'import-'+date+'-'+time+'-'+location+'-'+String(size).replace(/[^a-z0-9]/gi,'')});
+ }
+ return incoming;
+}
+function mergeImported(incoming){let added=0,enhanced=0;
+ for(const x of incoming){if(!valid(x))continue;
+  let exists=entries.find(e=>e.id===x.id) || entries.find(e=>e.date===x.date&&e.time===x.time&&e.location===x.location&&e.size===x.size);
+  if(!exists)exists=entries.find(e=>e.date===x.date&&e.time===x.time&&e.location===x.location&&(e.size==='other'||e.size==='custom:amount not specified'));
+  if(exists){if((exists.size==='other'||exists.size==='custom:amount not specified')&&x.size!=='other'){exists.size=x.size;exists.strain=x.strain;exists.notes=x.notes||exists.notes;enhanced++;}continue;}
+  entries.push(x);added++;
+ }
+ save();paintChoices();render();return {added,enhanced};
+}
+$('importPasted').addEventListener('click',()=>{
+ const raw=$('importText').value.trim();if(!raw)return feedback($('importMsg'),'Paste your copied daily summary or full backup first.');
+ try{
+ let records=[];let obj=null;
+ if(raw.startsWith('{')||raw.startsWith('[')){obj=JSON.parse(raw);records=Array.isArray(obj)?obj:obj.entries;if(!Array.isArray(records))throw new Error('No entries found in this backup.');if(Array.isArray(obj.customAmounts))obj.customAmounts.filter(x=>typeof x==='string').forEach(registerSize);}
+ else{records=parseCopiedSummary(raw);if(!records.length)throw new Error('No valid log lines found. Use Copy daily summary on the old page.');}
+ if(records.some(x=>!valid(x)))throw new Error('An entry could not be read.');
+ const result=mergeImported(records);$('viewDay').value=records[0].date;render();
+ feedback($('importMsg'),`Imported ${result.added} new entries; updated ${result.enhanced}. Entries already present were not duplicated.`);
+ $('importText').value='';
+ }catch(err){feedback($('importMsg'),'Could not import: '+err.message);}
+});
+$('restore').addEventListener('click',()=>$('restoreInput').click());$('restoreInput').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const json=JSON.parse(await file.text());const arr=Array.isArray(json)?json:json.entries;if(!Array.isArray(arr))throw new Error('Invalid backup format');if(Array.isArray(json.customAmounts))json.customAmounts.filter(x=>typeof x==='string').forEach(x=>registerSize(x));if(arr.some(x=>!valid(x)))throw new Error('Invalid backup format');if(!confirm(`Restore ${arr.length} entries? This will merge with your existing entries.`))return;const ids=new Set(entries.map(e=>e.id));let count=0;arr.forEach(x=>{if(!ids.has(x.id)){entries.push(x);ids.add(x.id);count++}});save();paintChoices();render();toast(`Restored ${count} new entries`)}catch(err){alert('Could not read this backup file: '+err.message)}finally{e.target.value=''}});
+$('deleteAll').addEventListener('click',()=>{if(!confirm('Permanently delete ALL entries from this browser? Export a backup first if you may need them.'))return;if(!confirm('Please confirm again: delete all logged entries?'))return;entries=[];save();render();toast('All entries deleted')});
+$('viewDay').addEventListener('change',render);$('todayBtn').addEventListener('click',()=>{$('viewDay').value=torontoNow().date;render()});render();
+})();
+</script>
+</body>
+</html>
